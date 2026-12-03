@@ -5,24 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Thư Viện Cá Nhân</title>
+    <!-- Tải CSS giao diện -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải icon cho nút phóng to -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .tg-wrapper { min-height: 350px; }
+        .tg-wrapper { min-height: 350px; position: relative; }
         #main-content { display: none; }
+        
+        /* CSS cho nút Phóng to */
+        .fullscreen-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 50;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+        .fullscreen-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            opacity: 1;
+        }
+        /* Nền đen khi đang ở chế độ toàn màn hình */
+        .tg-wrapper:fullscreen {
+            background-color: #000;
+            display: flex;
+            align-items: center;
+        }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans">
 
     <div id="main-content" class="max-w-7xl mx-auto">
-        <h1 class="text-3xl md:text-4xl font-bold text-center mb-10 text-blue-500">
-            Thư Viện Ảnh & Video Cá Nhân
+        <h1 class="text-3xl md:text-5xl font-bold text-center mb-12 text-gray-800 drop-shadow-sm">
+            ✨ Thư Viện Của Tôi ✨
         </h1>
-        <div id="gallery-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Ảnh và Video sẽ được tải vào đây -->
+
+        <!-- KHU VỰC ẢNH -->
+        <div class="mb-14">
+            <h2 class="text-2xl font-bold text-blue-600 mb-6 border-b-2 border-blue-500 pb-2 inline-block">
+                <i class="fas fa-images"></i> Bộ Sưu Tập Ảnh
+            </h2>
+            <div id="image-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Ảnh sẽ tự động tải vào đây -->
+            </div>
+        </div>
+
+        <!-- KHU VỰC VIDEO -->
+        <div>
+            <h2 class="text-2xl font-bold text-red-500 mb-6 border-b-2 border-red-500 pb-2 inline-block">
+                <i class="fas fa-video"></i> Thước Phim Kỷ Niệm
+            </h2>
+            <div id="video-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video sẽ tự động tải vào đây -->
+            </div>
         </div>
     </div>
 
     <script>
+        // KIỂM TRA MẬT KHẨU
         const MAT_KHAU = "1508";
         const nhapPass = prompt("Vui lòng nhập mật khẩu để xem thư viện:");
 
@@ -33,28 +81,59 @@
             document.body.innerHTML = "<h1 style='text-align:center; margin-top:20vh; font-size:24px; color:red; font-family:sans-serif;'>Sai mật khẩu! Không thể truy cập.</h1>";
         }
 
+        // HÀM PHÓNG TO TOÀN MÀN HÌNH
+        function openFullscreen(elem) {
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // HÀM TẠO KHUNG TELEGRAM
+        function createWidget(id, containerId, channelName) {
+            const container = document.getElementById(containerId);
+            
+            const wrapper = document.createElement("div");
+            wrapper.className = "tg-wrapper bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden flex justify-center w-full";
+
+            // Tạo nút phóng to
+            const fsBtn = document.createElement("button");
+            fsBtn.innerHTML = "<i class='fas fa-expand'></i> Phóng to";
+            fsBtn.className = "fullscreen-btn";
+            fsBtn.onclick = function() { openFullscreen(wrapper); };
+            wrapper.appendChild(fsBtn);
+
+            // Tạo widget Telegram
+            const script = document.createElement("script");
+            script.async = true;
+            script.src = "https://telegram.org/js/telegram-widget.js?22";
+            script.setAttribute("data-telegram-post", `${channelName}/${id}`);
+            script.setAttribute("data-width", "100%");
+            script.setAttribute("data-userpic", "false"); 
+
+            wrapper.appendChild(script);
+            container.appendChild(wrapper);
+        }
+
         function taiDuLieuTelegram() {
             const channelName = "hieucave1508_2027_anhcuatoi"; 
             
-            // THÊM SỐ ID BÀI ĐĂNG CỦA BẠN VÀO DÒNG BÊN DƯỚI
-            const postIds = [2]; 
+            // ==========================================
+            // 1. NHẬP ID CÁC BÀI ĐĂNG LÀ "ẢNH" VÀO DÒNG BÊN DƯỚI
+            // ==========================================
+            const imagePostIds = [2, 3]; 
 
-            const container = document.getElementById("gallery-container");
+            // ==========================================
+            // 2. NHẬP ID CÁC BÀI ĐĂNG LÀ "VIDEO" VÀO DÒNG BÊN DƯỚI
+            // ==========================================
+            const videoPostIds = [4, 5]; 
 
-            postIds.forEach(id => {
-                const wrapper = document.createElement("div");
-                wrapper.className = "tg-wrapper bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex justify-center w-full";
-
-                const script = document.createElement("script");
-                script.async = true;
-                script.src = "https://telegram.org/js/telegram-widget.js?22";
-                script.setAttribute("data-telegram-post", `${channelName}/${id}`);
-                script.setAttribute("data-width", "100%");
-                script.setAttribute("data-userpic", "false"); 
-
-                wrapper.appendChild(script);
-                container.appendChild(wrapper);
-            });
+            // Chạy lệnh tải dữ liệu
+            imagePostIds.forEach(id => createWidget(id, "image-container", channelName));
+            videoPostIds.forEach(id => createWidget(id, "video-container", channelName));
         }
     </script>
 </body>
