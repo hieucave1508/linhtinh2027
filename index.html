@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Thư Viện Cá Nhân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tg-wrapper { min-height: 350px; }
+        #main-content { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+
+    <div id="main-content" class="max-w-7xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-10 text-blue-500">
+            Thư Viện Ảnh & Video Cá Nhân
+        </h1>
+        <div id="gallery-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Ảnh và Video sẽ được tải vào đây -->
+        </div>
+    </div>
+
+    <script>
+        const MAT_KHAU = "1508";
+        const nhapPass = prompt("Vui lòng nhập mật khẩu để xem thư viện:");
+
+        if (nhapPass === MAT_KHAU) {
+            document.getElementById("main-content").style.display = "block";
+            taiDuLieuTelegram();
+        } else {
+            document.body.innerHTML = "<h1 style='text-align:center; margin-top:20vh; font-size:24px; color:red; font-family:sans-serif;'>Sai mật khẩu! Không thể truy cập.</h1>";
+        }
+
+        function taiDuLieuTelegram() {
+            const channelName = "hieucave1508_2027_anhcuatoi"; 
+            
+            // THÊM SỐ ID BÀI ĐĂNG CỦA BẠN VÀO DÒNG BÊN DƯỚI
+            const postIds = [2, 3, 4, 5]; 
+
+            const container = document.getElementById("gallery-container");
+
+            postIds.forEach(id => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "tg-wrapper bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex justify-center w-full";
+
+                const script = document.createElement("script");
+                script.async = true;
+                script.src = "https://telegram.org/js/telegram-widget.js?22";
+                script.setAttribute("data-telegram-post", `${channelName}/${id}`);
+                script.setAttribute("data-width", "100%");
+                script.setAttribute("data-userpic", "false"); 
+
+                wrapper.appendChild(script);
+                container.appendChild(wrapper);
+            });
+        }
+    </script>
+</body>
+</html>
