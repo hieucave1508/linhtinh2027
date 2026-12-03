@@ -13,7 +13,7 @@
         .tg-wrapper { min-height: 350px; position: relative; }
         #main-content { display: none; }
         
-        /* CSS cho nút Phóng to */
+        /* Nút Phóng to */
         .fullscreen-btn {
             position: absolute;
             top: 10px;
@@ -33,11 +33,33 @@
             background: rgba(0, 0, 0, 0.9);
             opacity: 1;
         }
-        /* Nền đen khi đang ở chế độ toàn màn hình */
+
+        /* --- SỬA LỖI FULL MÀN HÌNH TẠI ĐÂY --- */
         .tg-wrapper:fullscreen {
             background-color: #000;
             display: flex;
             align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Ép khung Telegram phóng to lên khi ở chế độ toàn màn hình */
+        .tg-wrapper:fullscreen iframe {
+            transform: scale(1.6) !important; /* Phóng to 1.6 lần trên máy tính */
+            transform-origin: center center;
+            max-height: 100vh;
+        }
+
+        /* Responsive: Tự điều chỉnh độ phóng to nếu xem bằng điện thoại/tablet */
+        @media (max-width: 1024px) {
+            .tg-wrapper:fullscreen iframe {
+                transform: scale(1.2) !important; 
+            }
+        }
+        @media (max-width: 768px) {
+            .tg-wrapper:fullscreen iframe {
+                transform: scale(1.1) !important; 
+            }
         }
     </style>
 </head>
@@ -81,32 +103,30 @@
             document.body.innerHTML = "<h1 style='text-align:center; margin-top:20vh; font-size:24px; color:red; font-family:sans-serif;'>Sai mật khẩu! Không thể truy cập.</h1>";
         }
 
-        // HÀM PHÓNG TO TOÀN MÀN HÌNH
+        // HÀM PHÓNG TO
         function openFullscreen(elem) {
             if (elem.requestFullscreen) {
                 elem.requestFullscreen();
-            } else if (elem.webkitRequestFullscreen) { /* Safari */
+            } else if (elem.webkitRequestFullscreen) { 
                 elem.webkitRequestFullscreen();
-            } else if (elem.msRequestFullscreen) { /* IE11 */
+            } else if (elem.msRequestFullscreen) { 
                 elem.msRequestFullscreen();
             }
         }
 
-        // HÀM TẠO KHUNG TELEGRAM
+        // HÀM TẠO KHUNG
         function createWidget(id, containerId, channelName) {
             const container = document.getElementById(containerId);
             
             const wrapper = document.createElement("div");
             wrapper.className = "tg-wrapper bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden flex justify-center w-full";
 
-            // Tạo nút phóng to
             const fsBtn = document.createElement("button");
             fsBtn.innerHTML = "<i class='fas fa-expand'></i> Phóng to";
             fsBtn.className = "fullscreen-btn";
             fsBtn.onclick = function() { openFullscreen(wrapper); };
             wrapper.appendChild(fsBtn);
 
-            // Tạo widget Telegram
             const script = document.createElement("script");
             script.async = true;
             script.src = "https://telegram.org/js/telegram-widget.js?22";
@@ -121,17 +141,12 @@
         function taiDuLieuTelegram() {
             const channelName = "hieucave1508_2027_anhcuatoi"; 
             
-            // ==========================================
-            // 1. NHẬP ID CÁC BÀI ĐĂNG LÀ "ẢNH" VÀO DÒNG BÊN DƯỚI
-            // ==========================================
+            // ĐIỀN ID ẢNH Ở ĐÂY
             const imagePostIds = [2, 3]; 
 
-            // ==========================================
-            // 2. NHẬP ID CÁC BÀI ĐĂNG LÀ "VIDEO" VÀO DÒNG BÊN DƯỚI
-            // ==========================================
+            // ĐIỀN ID VIDEO Ở ĐÂY
             const videoPostIds = [4, 5]; 
 
-            // Chạy lệnh tải dữ liệu
             imagePostIds.forEach(id => createWidget(id, "image-container", channelName));
             videoPostIds.forEach(id => createWidget(id, "video-container", channelName));
         }
